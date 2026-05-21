@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="赛博精神科远程诊疗中心 - 互联网精神状态听诊器。输入你的高频词汇，获取专属精神诊断报告。" />
+  <title>互联网精神状态听诊器 | 赛博精神科</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <script type="module" crossorigin src="./assets/index-DtTtZoq6.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-uUfxUv8I.css">
+</head>
+<body>
+  <div id="app">
+    <!-- 全局扫描线覆盖层 -->
+    <div class="scanlines" id="scanlines"></div>
+
+    <!-- 音效开关 -->
+    <button id="sound-toggle" class="sound-toggle" aria-label="音效开关">
+      <span id="sound-icon">🔊</span>
+    </button>
+
+    <!-- ===== 页面1: 落地页 ===== -->
+    <section id="page-landing" class="page active">
+      <div class="landing-content">
+        <div class="clinic-badge">⚕</div>
+        <h1 class="glitch-text" data-text="赛博精神科">赛博精神科</h1>
+        <h2 class="subtitle">远 程 诊 疗 中 心</h2>
+        <p class="version-tag">互联网精神状态听诊器 v2.0.26</p>
+        <p class="disclaimer">※ 本系统纯属娱乐，不构成任何医疗建议</p>
+        <button id="btn-start" class="btn-primary pulse-btn">
+          <span>⚡ 开始诊疗</span>
+        </button>
+      </div>
+      <canvas id="ecg-landing" class="ecg-canvas-landing"></canvas>
+    </section>
+
+    <!-- ===== 页面2: 患者登记 ===== -->
+    <section id="page-register" class="page">
+      <div class="register-content">
+        <!-- 联名受邀提示横幅 -->
+        <div id="partner-welcome-banner" class="partner-welcome hidden">
+          <span>🤝 受邀与病友【<strong id="partner-name-span"></strong>】进行精神共振听诊中...</span>
+        </div>
+        
+        <div class="status-bar">
+          <span class="blink-dot"></span>
+          <span class="status-text">STEP 1/3 · 患者登记</span>
+        </div>
+        
+        <!-- 新增昵称输入 -->
+        <div class="nickname-section">
+          <label for="user-nickname" class="nickname-label">✍️ 怎么称呼您的灵魂？</label>
+          <input type="text" id="user-nickname" class="nickname-input" placeholder="例如：打工人小张、焦虑小李" maxlength="10" />
+        </div>
+
+        <h2 class="step-title">📋 请确认你的赛博身份</h2>
+        <div class="identity-grid" id="identity-grid">
+          <button class="id-btn" data-id="worker"><span class="id-emoji">💼</span><span>打工人</span></button>
+          <button class="id-btn" data-id="student"><span class="id-emoji">📚</span><span>学生党</span></button>
+          <button class="id-btn" data-id="freelance"><span class="id-emoji">🎨</span><span>自由职业</span></button>
+          <button class="id-btn" data-id="parent"><span class="id-emoji">👶</span><span>全职爸妈</span></button>
+          <button class="id-btn" data-id="retiree"><span class="id-emoji">🏄</span><span>退休冲浪</span></button>
+          <button class="id-btn" data-id="unknown"><span class="id-emoji">👻</span><span>身份不明</span></button>
+        </div>
+        <div class="mood-section">
+          <h3>此刻的精神状态自评</h3>
+          <div class="mood-slider-row">
+            <span>😊</span>
+            <input type="range" id="mood-slider" class="mood-slider" min="1" max="5" value="3" step="1" />
+            <span>💀</span>
+          </div>
+          <div class="mood-labels">
+            <span>还行</span><span>一般</span><span>勉强</span><span>危险</span><span>已死</span>
+          </div>
+        </div>
+        <button id="btn-to-input" class="btn-primary" disabled>下一步 →</button>
+      </div>
+    </section>
+
+    <!-- ===== 页面3: 输入页 ===== -->
+    <section id="page-input" class="page">
+      <div class="input-content">
+        <div class="status-bar">
+          <span class="blink-dot"></span>
+          <span class="status-text">STEP 2/3 · 语义采集</span>
+        </div>
+        <label for="user-input" class="input-label">
+          请输入你今天在微信/钉钉/Slack里说过最多的话
+          <small>（口头禅、高频词、常用句式均可，用逗号或空格分隔）</small>
+        </label>
+        <div class="textarea-wrapper">
+          <textarea id="user-input" rows="4" maxlength="200"
+            placeholder="例如：收到、好的、没问题、辛苦了…"></textarea>
+          <div class="char-count"><span id="char-current">0</span>/200</div>
+        </div>
+        <button id="btn-to-symptoms" class="btn-primary" disabled>
+          下一步 →
+        </button>
+      </div>
+    </section>
+
+    <!-- ===== 页面4: 症状速查 ===== -->
+    <section id="page-symptoms" class="page">
+      <div class="symptoms-content">
+        <div class="status-bar">
+          <span class="blink-dot"></span>
+          <span class="status-text">STEP 3/3 · 症状速查</span>
+        </div>
+        <h2 class="step-title">🩻 最近是否出现以下症状？</h2>
+        <p class="step-desc">选择你最近经常出现的状态（可多选）</p>
+        <div class="symptom-grid" id="symptom-grid"></div>
+        <button id="btn-diagnose" class="btn-primary">
+          🩺 开始听诊
+        </button>
+      </div>
+    </section>
+
+    <!-- ===== 页面3: 扫描动画页 ===== -->
+    <section id="page-scanning" class="page">
+      <div class="scan-content">
+        <div class="scan-display">
+          <pre id="scan-text" class="scan-text"></pre>
+          <div id="scan-line" class="scan-line"></div>
+        </div>
+        <div class="scan-status">
+          <p id="scan-status-text" class="scan-status-text">正在连接赛博精神科数据库…</p>
+          <div class="progress-bar">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+          <p id="scan-percent" class="scan-percent">0%</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 页面4: 诊断报告页 ===== -->
+    <section id="page-report" class="page">
+      <!-- 皮肤切换按钮组 -->
+      <div class="skin-selector-wrap no-poster">
+        <span class="skin-selector-label">🎨 报告皮肤：</span>
+        <div class="skin-buttons">
+          <button class="skin-btn active" data-skin="classic">📋 复古病历</button>
+          <button class="skin-btn" data-skin="cyber">🌌 赛博霓虹</button>
+          <button class="skin-btn" data-skin="minimal">🎨 极简莫兰迪</button>
+        </div>
+      </div>
+
+      <div id="report-card" class="report-card skin-classic">
+        <!-- 报告头部 -->
+        <div class="report-header">
+          <div class="report-logo">⚕</div>
+          <div class="report-title-block">
+            <h2>赛博精神科远程诊疗中心</h2>
+            <p class="report-en-title">CYBER PSYCHIATRIC REMOTE CLINIC</p>
+          </div>
+        </div>
+        <div class="report-divider"></div>
+        
+        <!-- 患者信息 (单人与双人模式自适应) -->
+        <div class="report-info">
+          <!-- 单人模式患者行 -->
+          <div class="info-row single-only"><span>患者姓名：</span><span id="report-name" class="mono"></span></div>
+          <div class="info-row single-only"><span>病历编号：</span><span id="report-id" class="mono"></span></div>
+          <div class="info-row single-only"><span>诊疗日期：</span><span id="report-date" class="mono"></span></div>
+          <div class="info-row single-only"><span>诊疗方式：</span><span class="mono">远程语义听诊</span></div>
+
+          <!-- 双人模式专属患者行 -->
+          <div class="union-info-block union-only hidden">
+            <div class="info-row"><span>病历编号：</span><span id="report-union-id" class="mono"></span></div>
+            <div class="info-row"><span>诊疗日期：</span><span id="report-union-date" class="mono"></span></div>
+            <div class="union-patient-cols">
+              <div class="union-patient-col">
+                <span class="patient-role">患者 A (发起人)</span>
+                <span class="patient-name-val" id="union-p1-name"></span>
+                <span class="patient-id-val mono" id="union-p1-identity"></span>
+              </div>
+              <div class="union-vs-circle">VS</div>
+              <div class="union-patient-col">
+                <span class="patient-role">患者 B (受邀人)</span>
+                <span class="patient-name-val" id="union-p2-name"></span>
+                <span class="patient-id-val mono" id="union-p2-identity"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="report-divider dashed"></div>
+
+        <!-- 双人特供：精神共振契合度 -->
+        <div class="union-match-section union-only hidden">
+          <div class="section-label">▎精神共振契合度</div>
+          <div class="union-match-val-row">
+            <span id="union-match-label" class="union-match-label"></span>
+          </div>
+          <div class="union-match-bar-wrap">
+            <div class="union-match-bar"><div id="union-match-fill" class="union-match-fill"></div></div>
+          </div>
+          <div class="report-divider dashed"></div>
+        </div>
+
+        <!-- 诊断结论 -->
+        <div class="diagnosis-section">
+          <div class="section-label">▎诊断结论</div>
+          <h3 id="diagnosis-name" class="diagnosis-name"></h3>
+          <p id="diagnosis-desc" class="diagnosis-desc"></p>
+        </div>
+        <!-- 心电图 -->
+        <div class="report-ecg-section">
+          <div class="ecg-label">精神波形图</div>
+          <canvas id="ecg-report" width="600" height="100"></canvas>
+        </div>
+        <!-- 处方 -->
+        <div class="prescription-section">
+          <div class="section-label">▎处方建议</div>
+          <p id="prescription-text" class="prescription-text"></p>
+        </div>
+        <!-- 危险指数 -->
+        <div class="danger-section">
+          <span class="danger-label" id="danger-title-label">精神危险指数</span>
+          <div class="danger-bar"><div id="danger-fill" class="danger-fill"></div></div>
+          <span id="danger-value" class="danger-value"></span>
+        </div>
+        
+        <!-- 双印章结构 -->
+        <div class="stamps-container">
+          <div id="stamp" class="stamp hidden">
+            <span id="stamp-text"></span>
+          </div>
+          <div id="stamp-partner" class="stamp stamp-partner hidden">
+            <span id="stamp-partner-text"></span>
+          </div>
+        </div>
+
+        <!-- 底部二维码 -->
+        <div class="report-footer">
+          <canvas id="qr-code" width="80" height="80"></canvas>
+          <p class="qr-hint" id="qr-text-hint">扫码测测你的精神状态</p>
+        </div>
+      </div>
+      
+      <!-- 操作按钮 -->
+      <div class="report-actions">
+        <button id="btn-save" class="btn-primary">📸 保存诊断报告</button>
+        <div class="action-btn-row no-poster">
+          <button id="btn-copy-text" class="btn-secondary">📋 复制发疯文案</button>
+          <button id="btn-invite-partner" class="btn-secondary single-only">🤝 寻找病友合测</button>
+        </div>
+        <button id="btn-retry" class="btn-secondary">🔄 再测一次</button>
+      </div>
+    </section>
+
+    <!-- ===== 分享弹窗 ===== -->
+    <div id="share-modal" class="modal hidden">
+      <div class="modal-backdrop"></div>
+      <div class="modal-body">
+        <img id="poster-image" class="poster-preview" alt="诊断报告海报" />
+        <p class="modal-hint">📱 长按图片保存到相册，分享给朋友</p>
+        <button id="btn-close-modal" class="btn-secondary">关闭</button>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
