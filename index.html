@@ -37,10 +37,22 @@
     <!-- ===== 页面2: 患者登记 ===== -->
     <section id="page-register" class="page">
       <div class="register-content">
+        <!-- 联名受邀提示横幅 -->
+        <div id="partner-welcome-banner" class="partner-welcome hidden">
+          <span>🤝 受邀与病友【<strong id="partner-name-span"></strong>】进行精神共振听诊中...</span>
+        </div>
+        
         <div class="status-bar">
           <span class="blink-dot"></span>
           <span class="status-text">STEP 1/3 · 患者登记</span>
         </div>
+        
+        <!-- 新增昵称输入 -->
+        <div class="nickname-section">
+          <label for="user-nickname" class="nickname-label">✍️ 怎么称呼您的灵魂？</label>
+          <input type="text" id="user-nickname" class="nickname-input" placeholder="例如：打工人小张、焦虑小李" maxlength="10" />
+        </div>
+
         <h2 class="step-title">📋 请确认你的赛博身份</h2>
         <div class="identity-grid" id="identity-grid">
           <button class="id-btn" data-id="worker"><span class="id-emoji">💼</span><span>打工人</span></button>
@@ -122,7 +134,17 @@
 
     <!-- ===== 页面4: 诊断报告页 ===== -->
     <section id="page-report" class="page">
-      <div id="report-card" class="report-card">
+      <!-- 皮肤切换按钮组 -->
+      <div class="skin-selector-wrap no-poster">
+        <span class="skin-selector-label">🎨 报告皮肤：</span>
+        <div class="skin-buttons">
+          <button class="skin-btn active" data-skin="classic">📋 复古病历</button>
+          <button class="skin-btn" data-skin="cyber">🌌 赛博霓虹</button>
+          <button class="skin-btn" data-skin="minimal">🎨 极简莫兰迪</button>
+        </div>
+      </div>
+
+      <div id="report-card" class="report-card skin-classic">
         <!-- 报告头部 -->
         <div class="report-header">
           <div class="report-logo">⚕</div>
@@ -132,13 +154,48 @@
           </div>
         </div>
         <div class="report-divider"></div>
-        <!-- 患者信息 -->
+        
+        <!-- 患者信息 (单人与双人模式自适应) -->
         <div class="report-info">
-          <div class="info-row"><span>病历编号：</span><span id="report-id" class="mono"></span></div>
-          <div class="info-row"><span>诊疗日期：</span><span id="report-date" class="mono"></span></div>
-          <div class="info-row"><span>诊疗方式：</span><span class="mono">远程语义听诊</span></div>
+          <!-- 单人模式患者行 -->
+          <div class="info-row single-only"><span>患者姓名：</span><span id="report-name" class="mono"></span></div>
+          <div class="info-row single-only"><span>病历编号：</span><span id="report-id" class="mono"></span></div>
+          <div class="info-row single-only"><span>诊疗日期：</span><span id="report-date" class="mono"></span></div>
+          <div class="info-row single-only"><span>诊疗方式：</span><span class="mono">远程语义听诊</span></div>
+
+          <!-- 双人模式专属患者行 -->
+          <div class="union-info-block union-only hidden">
+            <div class="info-row"><span>病历编号：</span><span id="report-union-id" class="mono"></span></div>
+            <div class="info-row"><span>诊疗日期：</span><span id="report-union-date" class="mono"></span></div>
+            <div class="union-patient-cols">
+              <div class="union-patient-col">
+                <span class="patient-role">患者 A (发起人)</span>
+                <span class="patient-name-val" id="union-p1-name"></span>
+                <span class="patient-id-val mono" id="union-p1-identity"></span>
+              </div>
+              <div class="union-vs-circle">VS</div>
+              <div class="union-patient-col">
+                <span class="patient-role">患者 B (受邀人)</span>
+                <span class="patient-name-val" id="union-p2-name"></span>
+                <span class="patient-id-val mono" id="union-p2-identity"></span>
+              </div>
+            </div>
+          </div>
         </div>
         <div class="report-divider dashed"></div>
+
+        <!-- 双人特供：精神共振契合度 -->
+        <div class="union-match-section union-only hidden">
+          <div class="section-label">▎精神共振契合度</div>
+          <div class="union-match-val-row">
+            <span id="union-match-label" class="union-match-label"></span>
+          </div>
+          <div class="union-match-bar-wrap">
+            <div class="union-match-bar"><div id="union-match-fill" class="union-match-fill"></div></div>
+          </div>
+          <div class="report-divider dashed"></div>
+        </div>
+
         <!-- 诊断结论 -->
         <div class="diagnosis-section">
           <div class="section-label">▎诊断结论</div>
@@ -157,23 +214,35 @@
         </div>
         <!-- 危险指数 -->
         <div class="danger-section">
-          <span class="danger-label">精神危险指数</span>
+          <span class="danger-label" id="danger-title-label">精神危险指数</span>
           <div class="danger-bar"><div id="danger-fill" class="danger-fill"></div></div>
           <span id="danger-value" class="danger-value"></span>
         </div>
-        <!-- 印章 -->
-        <div id="stamp" class="stamp hidden">
-          <span id="stamp-text"></span>
+        
+        <!-- 双印章结构 -->
+        <div class="stamps-container">
+          <div id="stamp" class="stamp hidden">
+            <span id="stamp-text"></span>
+          </div>
+          <div id="stamp-partner" class="stamp stamp-partner hidden">
+            <span id="stamp-partner-text"></span>
+          </div>
         </div>
+
         <!-- 底部二维码 -->
         <div class="report-footer">
           <canvas id="qr-code" width="80" height="80"></canvas>
-          <p class="qr-hint">扫码测测你的精神状态</p>
+          <p class="qr-hint" id="qr-text-hint">扫码测测你的精神状态</p>
         </div>
       </div>
+      
       <!-- 操作按钮 -->
       <div class="report-actions">
         <button id="btn-save" class="btn-primary">📸 保存诊断报告</button>
+        <div class="action-btn-row no-poster">
+          <button id="btn-copy-text" class="btn-secondary">📋 复制发疯文案</button>
+          <button id="btn-invite-partner" class="btn-secondary single-only">🤝 寻找病友合测</button>
+        </div>
         <button id="btn-retry" class="btn-secondary">🔄 再测一次</button>
       </div>
     </section>

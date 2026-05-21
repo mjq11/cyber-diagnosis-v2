@@ -718,7 +718,10 @@ textarea { font-family: inherit; }
 @media (max-width: 380px) {
   .glitch-text { letter-spacing: 2px; }
   .subtitle { letter-spacing: 6px; }
-  .report-card { padding: 20px 16px; }
+  .report-card { padding: 18px 12px; }
+  .union-patient-cols { gap: 4px; }
+  .union-patient-col { padding: 6px; }
+  .union-vs-circle { width: 24px; height: 24px; font-size: 0.65rem; }
 }
 @media (min-width: 500px) {
   /* 在大屏幕上模拟手机宽度体验 */
@@ -729,3 +732,383 @@ textarea { font-family: inherit; }
     min-height: 100dvh;
   }
 }
+
+/* ============================================================
+   v2.0 病毒式传播升级 — 全新视觉与交互样式系统
+   ============================================================ */
+
+/* --- 1. 受邀合测横幅样式 --- */
+.partner-welcome {
+  width: 100%;
+  padding: 10px 14px;
+  background: linear-gradient(135deg, rgba(0, 255, 136, 0.15), rgba(0, 212, 255, 0.15));
+  border: 1px solid rgba(0, 255, 136, 0.3);
+  border-radius: var(--radius);
+  color: var(--green);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 20px;
+  animation: pulseNeon 2s infinite alternate;
+  box-shadow: 0 0 15px rgba(0, 255, 136, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.partner-welcome strong {
+  color: #fff;
+  text-shadow: 0 0 8px var(--green);
+  font-weight: 900;
+}
+@keyframes pulseNeon {
+  0% { border-color: rgba(0, 255, 136, 0.3); box-shadow: 0 0 10px rgba(0, 255, 136, 0.1); }
+  100% { border-color: rgba(0, 255, 136, 0.7); box-shadow: 0 0 20px rgba(0, 255, 136, 0.25); }
+}
+
+/* --- 2. 昵称输入框样式 --- */
+.nickname-section {
+  margin-bottom: 24px;
+  width: 100%;
+}
+.nickname-label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text2);
+  margin-bottom: 8px;
+}
+.nickname-input {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 1rem;
+  color: #fff;
+  background: var(--bg2);
+  border: 1.5px solid rgba(0, 255, 136, 0.2);
+  border-radius: var(--radius);
+  outline: none;
+  transition: all 0.3s;
+}
+.nickname-input:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 15px rgba(0, 255, 136, 0.2);
+  background: rgba(0, 255, 136, 0.02);
+}
+.nickname-input::placeholder {
+  color: var(--text3);
+  font-size: 0.9rem;
+}
+
+/* --- 3. 皮肤选择器样式 --- */
+.skin-selector-wrap {
+  width: 100%;
+  max-width: 375px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 30px;
+}
+.skin-selector-label {
+  font-size: 0.8rem;
+  color: var(--text2);
+  font-weight: 600;
+}
+.skin-buttons {
+  display: flex;
+  gap: 6px;
+}
+.skin-btn {
+  padding: 6px 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text2);
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  border: 1px solid transparent;
+  transition: all 0.2s;
+}
+.skin-btn.active {
+  color: var(--bg);
+  background: var(--green);
+  box-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
+}
+.skin-btn:not(.active):hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+/* --- 4. 报告皮肤卡片全局重构（由CSS变量驱动） --- */
+.report-card {
+  transition: background-color 0.4s, color 0.4s, border-color 0.4s, box-shadow 0.4s;
+  background-color: var(--card-bg) !important;
+  color: var(--card-text) !important;
+  border: var(--card-border) !important;
+  box-shadow: var(--card-shadow) !important;
+}
+
+/* 经典复古病历皮肤 */
+.report-card.skin-classic {
+  --card-bg: #f5f0e8;
+  --card-text: #1a1a2e;
+  --card-line: #d4cfc4;
+  --card-logo-color: rgba(200, 30, 30, 0.78);
+  --card-border: none;
+  --card-shadow: 0 10px 40px rgba(0,0,0,0.5);
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 27px,
+    var(--card-line) 27px,
+    var(--card-line) 28px
+  ) !important;
+}
+.report-card.skin-classic .report-logo { color: var(--card-logo-color); }
+.report-card.skin-classic .report-title-block h2 { color: var(--card-text); }
+.report-card.skin-classic .info-row { color: #555; }
+.report-card.skin-classic .info-row .mono { color: var(--card-text); }
+.report-card.skin-classic .diagnosis-name { color: var(--card-logo-color); border-bottom-color: var(--card-logo-color); }
+.report-card.skin-classic .diagnosis-desc { color: #444; }
+.report-card.skin-classic .prescription-text { background: rgba(0,0,0,0.03); border-left-color: var(--card-text); color: #333; }
+.report-card.skin-classic .danger-bar { background: #e0ddd6; }
+
+/* 赛博霓虹幻夜皮肤 */
+.report-card.skin-cyber {
+  --card-bg: rgba(10, 10, 20, 0.92);
+  --card-text: #00ff88;
+  --card-line: rgba(0, 255, 136, 0.08);
+  --card-logo-color: #00d4ff;
+  --card-border: 1.5px solid #00ff88;
+  --card-shadow: 0 0 35px rgba(0, 255, 136, 0.25), inset 0 0 15px rgba(0, 255, 136, 0.1);
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 27px,
+    var(--card-line) 27px,
+    var(--card-line) 28px
+  ) !important;
+  backdrop-filter: blur(15px);
+}
+.report-card.skin-cyber .report-logo { color: var(--card-logo-color) !important; text-shadow: 0 0 8px #00d4ff; }
+.report-card.skin-cyber .report-title-block h2 { color: #fff !important; text-shadow: 0 0 10px rgba(0, 255, 136, 0.5); }
+.report-card.skin-cyber .report-en-title { color: rgba(0, 255, 136, 0.5) !important; }
+.report-card.skin-cyber .report-divider { background: #00ff88 !important; box-shadow: 0 0 6px #00ff88; }
+.report-card.skin-cyber .report-divider.dashed { border-top: 1px dashed rgba(0, 255, 136, 0.3) !important; background: none !important; }
+.report-card.skin-cyber .info-row { color: rgba(255, 255, 255, 0.7) !important; }
+.report-card.skin-cyber .info-row span { color: rgba(0, 255, 136, 0.6) !important; }
+.report-card.skin-cyber .info-row .mono { color: #fff !important; text-shadow: 0 0 5px rgba(0, 255, 136, 0.3); }
+.report-card.skin-cyber .section-label { color: #ff2d55 !important; text-shadow: 0 0 4px #ff2d55; }
+.report-card.skin-cyber .diagnosis-name { color: #ff2d55 !important; border-bottom-color: #ff2d55 !important; text-shadow: 0 0 12px rgba(255, 45, 85, 0.6); }
+.report-card.skin-cyber .diagnosis-desc { color: #e0e0e0 !important; }
+.report-card.skin-cyber .report-ecg-section { background: rgba(0, 0, 0, 0.4) !important; border-color: rgba(0, 255, 136, 0.2) !important; }
+.report-card.skin-cyber .ecg-label { color: rgba(0, 255, 136, 0.4) !important; }
+.report-card.skin-cyber .prescription-text { background: rgba(255, 255, 255, 0.03) !important; border-left-color: #ff2d55 !important; color: #fff !important; }
+.report-card.skin-cyber .danger-label { color: rgba(0, 255, 136, 0.6) !important; }
+.report-card.skin-cyber .danger-bar { background: rgba(255, 255, 255, 0.08) !important; }
+.report-card.skin-cyber .danger-value { color: #ff2d55 !important; text-shadow: 0 0 6px #ff2d55; }
+.report-card.skin-cyber .stamp { border-color: rgba(0, 212, 255, 0.7) !important; }
+.report-card.skin-cyber .stamp span { color: rgba(0, 212, 255, 0.8) !important; text-shadow: 0 0 8px rgba(0, 212, 255, 0.5); }
+.report-card.skin-cyber .stamp-partner { border-color: rgba(255, 45, 85, 0.7) !important; }
+.report-card.skin-cyber .stamp-partner span { color: rgba(255, 45, 85, 0.8) !important; text-shadow: 0 0 8px rgba(255, 45, 85, 0.5); }
+.report-card.skin-cyber .report-footer { border-top: 1px dashed rgba(0, 255, 136, 0.2) !important; }
+.report-card.skin-cyber .qr-hint { color: rgba(0, 255, 136, 0.4) !important; }
+.report-card.skin-cyber #qr-code { border-color: rgba(0, 255, 136, 0.2) !important; background: #fff; padding: 2px; }
+
+/* 极简莫兰迪皮肤 */
+.report-card.skin-minimal {
+  --card-bg: #FAF6F0;
+  --card-text: #2A2A2A;
+  --card-line: transparent;
+  --card-logo-color: #8A7E72;
+  --card-border: none;
+  --card-shadow: 0 10px 30px rgba(138, 126, 114, 0.15);
+  background-image: none !important;
+}
+.report-card.skin-minimal .report-logo { color: var(--card-logo-color) !important; }
+.report-card.skin-minimal .report-title-block h2 { color: var(--card-text) !important; }
+.report-card.skin-minimal .report-en-title { color: #A2968A !important; }
+.report-card.skin-minimal .report-divider { background: #8A7E72 !important; height: 1.5px !important; }
+.report-card.skin-minimal .report-divider.dashed { border-top-color: #D3C9BE !important; }
+.report-card.skin-minimal .info-row { color: #666 !important; }
+.report-card.skin-minimal .info-row span { color: #8A7E72 !important; }
+.report-card.skin-minimal .info-row .mono { color: #2A2A2A !important; }
+.report-card.skin-minimal .section-label { color: #8A7E72 !important; }
+.report-card.skin-minimal .diagnosis-name { color: #2A2A2A !important; border-bottom-color: #8A7E72 !important; }
+.report-card.skin-minimal .diagnosis-desc { color: #4A4A4A !important; }
+.report-card.skin-minimal .report-ecg-section { background: #FAF6F0 !important; border-color: #E6DDD1 !important; }
+.report-card.skin-minimal .ecg-label { color: #A2968A !important; }
+.report-card.skin-minimal .prescription-text { background: rgba(138, 126, 114, 0.04) !important; border-left-color: #8A7E72 !important; color: #444 !important; }
+.report-card.skin-minimal .danger-label { color: #8A7E72 !important; }
+.report-card.skin-minimal .danger-bar { background: #E6DDD1 !important; }
+.report-card.skin-minimal .danger-value { color: #8A7E72 !important; }
+.report-card.skin-minimal .stamp { border-color: rgba(138, 126, 114, 0.7) !important; }
+.report-card.skin-minimal .stamp span { color: rgba(138, 126, 114, 0.8) !important; }
+.report-card.skin-minimal .stamp-partner { border-color: rgba(186, 110, 95, 0.7) !important; }
+.report-card.skin-minimal .stamp-partner span { color: rgba(186, 110, 95, 0.8) !important; }
+.report-card.skin-minimal .report-footer { border-top-color: #D3C9BE !important; }
+.report-card.skin-minimal .qr-hint { color: #A2968A !important; }
+.report-card.skin-minimal #qr-code { border-color: #EAE3D9 !important; }
+
+/* --- 5. 双人模式特有排版样式 --- */
+.union-patient-cols {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+  width: 100%;
+}
+.union-patient-col {
+  flex: 1;
+  padding: 8px 10px;
+  background: rgba(0, 0, 0, 0.02);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: border-color 0.3s;
+}
+.skin-cyber .union-patient-col {
+  background: rgba(255, 255, 255, 0.02) !important;
+  border-color: rgba(0, 255, 136, 0.1) !important;
+}
+.skin-minimal .union-patient-col {
+  background: rgba(138, 126, 114, 0.02) !important;
+  border-color: #E6DDD1 !important;
+}
+.patient-role {
+  font-size: 0.6rem;
+  color: #999;
+  margin-bottom: 4px;
+}
+.skin-cyber .patient-role { color: rgba(0, 255, 136, 0.5) !important; }
+.skin-minimal .patient-role { color: #A2968A !important; }
+
+.patient-name-val {
+  font-size: 0.85rem;
+  font-weight: 900;
+  margin-bottom: 2px;
+}
+.patient-id-val {
+  font-size: 0.7rem;
+  color: #666;
+}
+.skin-cyber .patient-id-val { color: #fff !important; }
+
+.union-vs-circle {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--stamp-red);
+  color: #fff;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 10px rgba(200, 30, 30, 0.2);
+  animation: heartBeat 2s infinite;
+}
+.skin-cyber .union-vs-circle {
+  background: #ff2d55 !important;
+  box-shadow: 0 0 8px #ff2d55 !important;
+}
+.skin-minimal .union-vs-circle {
+  background: #8A7E72 !important;
+  box-shadow: none !important;
+}
+@keyframes heartBeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+/* 精神契合度条样式 */
+.union-match-section {
+  padding: 10px 0 2px;
+}
+.union-match-val-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+.union-match-label {
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: var(--stamp-red);
+  letter-spacing: 1px;
+}
+.skin-cyber .union-match-label {
+  color: #ff2d55 !important;
+  text-shadow: 0 0 10px rgba(255, 45, 85, 0.6);
+}
+.skin-minimal .union-match-label {
+  color: #2A2A2A !important;
+}
+.union-match-bar-wrap {
+  width: 100%;
+  height: 10px;
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 5px;
+  overflow: hidden;
+}
+.skin-cyber .union-match-bar-wrap {
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+.union-match-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #ff9500, var(--stamp-red));
+  border-radius: 5px;
+  transition: width 1.5s ease-out;
+}
+.skin-cyber .union-match-fill {
+  background: linear-gradient(90deg, #00d4ff, #ff2d55) !important;
+}
+.skin-minimal .union-match-fill {
+  background: #8A7E72 !important;
+}
+
+/* 印章排列容器 */
+.stamps-container {
+  position: absolute;
+  bottom: 120px;
+  right: 15px;
+  width: 180px;
+  height: 110px;
+  pointer-events: none;
+}
+.stamps-container .stamp {
+  bottom: 0;
+  right: 0;
+}
+.stamps-container .stamp-partner {
+  bottom: 15px;
+  right: 60px;
+  transform: rotate(15deg);
+  border-color: rgba(20, 150, 80, 0.78);
+}
+.stamps-container .stamp-partner span {
+  color: rgba(20, 150, 80, 0.78);
+}
+.stamps-container .stamp.show {
+  display: flex !important; /* 确保能覆盖hidden的display */
+}
+
+/* --- 6. 双排辅助操作按钮样式 --- */
+.action-btn-row {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+.action-btn-row .btn-secondary {
+  flex: 1;
+  margin-top: 14px;
+}
+

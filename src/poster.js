@@ -16,7 +16,7 @@ export async function renderQRCode(canvas, url) {
       margin: 1,
       color: {
         dark: '#1a1a2e',
-        light: '#f5f0e800', // 透明背景
+        light: '#ffffff', // 强制纯白背景，确保在任何皮肤卡片下二维码都能 100% 成功识别扫码
       },
     });
     // 缩放 canvas 显示尺寸
@@ -37,7 +37,7 @@ export async function generatePoster(reportEl) {
     const canvas = await html2canvas(reportEl, {
       useCORS: true,
       scale: 2, // 高清截图
-      backgroundColor: '#f5f0e8',
+      backgroundColor: null, // 去除硬编码背景色，允许捕获多套皮肤背景
       width: reportEl.offsetWidth,
       windowWidth: reportEl.offsetWidth,
       // 忽略不需要截入海报的元素
